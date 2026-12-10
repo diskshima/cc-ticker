@@ -1,4 +1,4 @@
-import * as  functions from 'firebase-functions';
+import { onRequest } from 'firebase-functions/v2/https';
 import { dialogflow } from 'actions-on-google';
 import { Exchange, getBidAsk, toFullSym } from './tickers';
 
@@ -19,4 +19,4 @@ app.intent(QUOTE_ACTION, async conv => {
   conv.close(`Ask is ${bidAsk.ask}, bid is ${bidAsk.bid} for ${sym} on ${exchangeName}`);
 });
 
-export const handleDialogFlowRequest = functions.https.onRequest(app);
+export const handleDialogFlowRequest = onRequest(app);
