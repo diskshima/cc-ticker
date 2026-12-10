@@ -90,9 +90,6 @@
     // Prefer === and !== over == and !=. The latter operators support overloads that are often accidental.
     "triple-equals": {"severity": "warning"},
 
-    // Warn when using deprecated APIs.
-    "deprecation": {"severity": "warning"},
-
     // -- Light Warnigns --
     // These rules are intended to help developers use better style. Simpler code has fewer bugs. These would be "info"
     // if TSLint supported such a level.
