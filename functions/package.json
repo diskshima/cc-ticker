@@ -1,7 +1,7 @@
 {
   "name": "functions",
   "scripts": {
-    "lint": "./node_modules/.bin/tslint -p tslint.json",
+    "lint": "./node_modules/.bin/eslint src test ../scripts",
     "build": "./node_modules/.bin/tsc",
     "clean": "rm -fr functions/lib",
     "test": "npm run build && node --test",
@@ -20,7 +20,9 @@
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "tslint": "^6.1.3",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^9.39.5",
     "typescript": "^5.9.0"
   },
   "private": true,

@@ -113,7 +113,7 @@ const processGmo = generateExchangeProcessor(
   });
 
 export const getBidAsk = async (
-  exchangeName: Exchange, sym: MarketSymbol
+  exchangeName: Exchange, sym: MarketSymbol,
 ): Promise<BidAskPrice> => {
   switch (exchangeName) {
     case 'bitflyer':
