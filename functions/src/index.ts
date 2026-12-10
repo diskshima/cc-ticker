@@ -13,7 +13,7 @@ const quoteHandler = async (request, response) => {
   if (hasLineHeader(request)) {
     await handleLineRequest(request, response);
   } else {
-    handleDialogFlowRequest(request, response);
+    await handleDialogFlowRequest(request, response);
   }
 };
 
