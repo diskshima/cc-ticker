@@ -1,12 +1,11 @@
-import { config } from 'firebase-functions';
-import { Client, validateSignature } from '@line/bot-sdk';
+import { defineSecret } from 'firebase-functions/params';
+import { LineBotClient, validateSignature } from '@line/bot-sdk';
 import { getBidAsk, BidAskPrice, Exchange, toFullSym } from './tickers';
 
 export const LINE_HEADER_NAME = 'x-line-signature';
 
-const LINE_CONFIG = config().line;
-const CHANNEL_SECRET = LINE_CONFIG.channel_secret;
-const CHANNEL_ACCESS_TOKEN = LINE_CONFIG.channel_access_token;
+export const LINE_CHANNEL_SECRET = defineSecret('LINE_CHANNEL_SECRET');
+export const LINE_CHANNEL_ACCESS_TOKEN = defineSecret('LINE_CHANNEL_ACCESS_TOKEN');
 
 const DEFAULT_EXCHANGE: Exchange = 'zaif';
 
@@ -14,10 +13,12 @@ const validateMessageDigest = (request) => {
   const signatureInHeader = request.headers[LINE_HEADER_NAME];
   const requestStr = JSON.stringify(request.body);
 
-  return validateSignature(requestStr, CHANNEL_SECRET, signatureInHeader);
+  return validateSignature(requestStr, LINE_CHANNEL_SECRET.value(), signatureInHeader as string);
 };
 
-const buildClient = () => new Client({ channelAccessToken: CHANNEL_ACCESS_TOKEN });
+const buildClient = () => LineBotClient.fromChannelAccessToken({
+  channelAccessToken: LINE_CHANNEL_ACCESS_TOKEN.value(),
+});
 
 const extractFirstEvent = requestBody => requestBody.events[0];
 
@@ -29,7 +30,7 @@ const sendResponse = async (text: string, replyToken: string) => {
   const client = buildClient();
 
   try {
-    await client.replyMessage(replyToken, { type: 'text', text });
+    await client.replyMessage({ replyToken, messages: [{ type: 'text', text }] });
     console.log('Successfully sent reply.');
   } catch (e) {
     console.error(e);

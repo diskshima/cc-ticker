@@ -1,10 +1,12 @@
-import * as functions from 'firebase-functions';
-import { LINE_HEADER_NAME, handleLineRequest } from './lineProcessor';
+import { onRequest } from 'firebase-functions/v2/https';
+import {
+  LINE_CHANNEL_ACCESS_TOKEN, LINE_CHANNEL_SECRET, LINE_HEADER_NAME, handleLineRequest,
+} from './lineProcessor';
 import { handleDialogFlowRequest } from './dfProcessor';
 
 const hasLineHeader = request => !!request.headers[LINE_HEADER_NAME];
 
-export const quote = functions.https.onRequest(async (request, response) => {
+const quoteHandler = async (request, response) => {
   console.log(`Request headers: ${JSON.stringify(request.headers)}`);
   console.log(`Request body: ${JSON.stringify(request.body)}`);
 
@@ -13,4 +15,9 @@ export const quote = functions.https.onRequest(async (request, response) => {
   } else {
     handleDialogFlowRequest(request, response);
   }
-});
+};
+
+export const quote = onRequest(
+  { secrets: [LINE_CHANNEL_SECRET, LINE_CHANNEL_ACCESS_TOKEN] },
+  quoteHandler,
+);
